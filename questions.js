@@ -32,7 +32,7 @@ const QUESTIONS = [
       "Converter energia AC em DC para equipamentos de comunicação",
       "Gerenciar bancos de dados históricos do sistema"
     ],
-    answer: 1,
+    answer: 2,
     explanation: "A RTU coleta dados analógicos e digitais dos equipamentos de campo (medições, estados de chaves, alarmes) e os transmite ao sistema SCADA central, além de executar comandos remotos."
   },
   {
@@ -46,7 +46,7 @@ const QUESTIONS = [
       "Um tipo de transformador de medição",
       "Uma norma de segurança elétrica"
     ],
-    answer: 1,
+    answer: 3,
     explanation: "IHM é o componente que apresenta ao operador informações do processo (sinóticos, alarmes, tendências) e permite enviar comandos, podendo ser um painel físico ou uma aplicação de software (SCADA display)."
   },
   {
@@ -88,7 +88,7 @@ const QUESTIONS = [
       "Um alarme de estado de equipamento",
       "Um evento de mudança de topologia de rede"
     ],
-    answer: 1,
+    answer: 2,
     explanation: "Pontos analógicos representam grandezas contínuas (tensão, corrente, potência, temperatura, pressão) medidas por transdutores e convertidas em sinais elétricos para o sistema SCADA."
   },
   {
@@ -102,7 +102,7 @@ const QUESTIONS = [
       "Medir o consumo de energia de escritórios administrativos",
       "Emitir faturas de energia para consumidores"
     ],
-    answer: 1,
+    answer: 3,
     explanation: "O EMS é um sistema avançado de gerenciamento de energia que integra funções de SCADA com aplicações analíticas como estimação de estado, fluxo de potência ótimo, despacho econômico e prevenção de blackouts."
   },
   {
@@ -116,7 +116,7 @@ const QUESTIONS = [
       "Especificar protocolos de comunicação por fibra óptica",
       "Calcular fluxo de potência em redes de distribuição"
     ],
-    answer: 1,
+    answer: 0,
     explanation: "O CIM (Common Information Model), definido nas normas IEC 61968/61970, é um modelo de dados orientado a objetos que padroniza a representação de ativos e componentes de redes elétricas, facilitando a integração entre diferentes sistemas de gerenciamento de energia."
   },
   {
@@ -144,7 +144,7 @@ const QUESTIONS = [
       "A comunicação de voz entre operadores de subestações",
       "Configuração remota de relés de proteção"
     ],
-    answer: 1,
+    answer: 2,
     explanation: "Telemetria é o processo de medir grandezas físicas (tensão, corrente, potência, frequência) em locais remotos e transmiti-las automaticamente para o centro de controle, permitindo o monitoramento em tempo real sem presença física."
   },
 
@@ -163,7 +163,7 @@ const QUESTIONS = [
       "Medir a qualidade da energia consumida por cargas",
       "Compensar o fator de potência do sistema"
     ],
-    answer: 1,
+    answer: 3,
     explanation: "O relé de proteção monitora continuamente as grandezas elétricas do sistema e, ao detectar condições de falta (curto-circuito, sobrecorrente, subtensão etc.), envia um sinal de trip para o disjuntor, isolando o elemento defeituoso para proteger equipamentos e pessoas."
   },
   {
@@ -177,7 +177,7 @@ const QUESTIONS = [
       "Relé de sobrecorrente temporizado",
       "Relé de frequência"
     ],
-    answer: 1,
+    answer: 0,
     explanation: "Na classificação ANSI/IEEE, a função 50 corresponde ao relé de sobrecorrente instantâneo, que opera sem intencional retardo de tempo quando a corrente ultrapassa o ajuste definido."
   },
   {
@@ -205,7 +205,7 @@ const QUESTIONS = [
       "Medição da temperatura do óleo do transformador",
       "Comparação de tensão em ambos os terminais do transformador"
     ],
-    answer: 1,
+    answer: 2,
     explanation: "A proteção diferencial (87T) compara as correntes no primário e secundário do transformador (devidamente compensadas). Em operação normal, a diferença é mínima. Uma diferença significativa indica falta interna, causando a atuação do relé."
   },
   {
@@ -219,7 +219,7 @@ const QUESTIONS = [
       "Faixa de servidão de linhas de transmissão",
       "Espaço mínimo de segurança em torno de equipamentos energizados"
     ],
-    answer: 1,
+    answer: 3,
     explanation: "Zona de proteção é a porção do sistema elétrico (barra, transformador, linha, etc.) monitorada e protegida por um conjunto específico de relés. As zonas devem ser sobrepostas para garantir que nenhum ponto fique sem proteção."
   },
   {
@@ -233,7 +233,7 @@ const QUESTIONS = [
       "Detecta desequilíbrio de corrente entre fases",
       "Monitora a temperatura de cabos subterrâneos"
     ],
-    answer: 1,
+    answer: 0,
     explanation: "O relé de distância (função 21 ANSI) calcula a impedância a partir das medições de tensão e corrente. Como a impedância de uma linha é proporcional ao seu comprimento, o relé determina se a falta está dentro de sua zona de proteção e atua de forma seletiva e rápida."
   },
   {
@@ -261,7 +261,7 @@ const QUESTIONS = [
       "Quando o relé demora mais que o esperado para atuar",
       "Quando o relé perde comunicação com o centro de controle"
     ],
-    answer: 1,
+    answer: 2,
     explanation: "Atuação indevida (mal funcionamento) ocorre quando o relé emite um comando de trip sem que haja falta dentro de sua zona de proteção, podendo ser causada por corrente de inrush de transformadores, oscilações de potência, medições incorretas ou ajustes inadequados."
   },
   {
@@ -275,7 +275,7 @@ const QUESTIONS = [
       "A proteção atua por subtensão em ambos os terminais simultaneamente",
       "O sistema aguarda a confirmação humana antes de enviar o trip"
     ],
-    answer: 0,
+    answer: 3,
     explanation: "No POTT, cada terminal envia um sinal de permissão ao outro quando detecta uma falta em zona de alcance estendido (overreach). O trip local só é liberado se a falta for detectada localmente E o sinal de permissão do terminal remoto for recebido, garantindo seletividade e velocidade."
   },
   {
@@ -289,7 +289,7 @@ const QUESTIONS = [
       "Para corrigir a saturação do núcleo magnético dos TCs",
       "Porque os relés digitais operam somente com correntes em fase"
     ],
-    answer: 1,
+    answer: 0,
     explanation: "Transformadores com ligação Dy (delta-estrela) introduzem uma defasagem de 30° entre as correntes do primário e secundário. Sem compensação, o relé 87T interpretaria essa defasagem como corrente diferencial, causando atuação indevida. Os relés modernos fazem essa compensação internamente por software."
   },
 
@@ -322,7 +322,7 @@ const QUESTIONS = [
       "Packet Loss Control",
       "Physical Layer Communication"
     ],
-    answer: 1,
+    answer: 2,
     explanation: "Em telecomunicações para energia, PLC (Power Line Carrier) é a tecnologia que utiliza a própria linha de transmissão de energia como meio de comunicação, injetando sinais de alta frequência no cabo de potência por meio de acopladores capacitivos."
   },
   {
@@ -336,7 +336,7 @@ const QUESTIONS = [
       "O número de erros por segundo em um canal digital",
       "A distância máxima entre dois repetidores de fibra"
     ],
-    answer: 1,
+    answer: 3,
     explanation: "Latência é o tempo decorrido desde o envio de um pacote até sua recepção pelo destinatário. Em aplicações críticas como proteção de sistemas elétricos, a latência deve ser mínima (tipicamente < 4 ms para esquemas de proteção de linha)."
   },
   {
@@ -364,7 +364,7 @@ const QUESTIONS = [
       "Um sistema de comunicação por satélite para subestações remotas",
       "Um padrão de modulação de sinal para PLC"
     ],
-    answer: 1,
+    answer: 0,
     explanation: "SDH é uma tecnologia de transmissão digital síncrona padronizada (ITU-T G.707) que organiza múltiplos canais em frames hierárquicos. Muito utilizada em backbones de operadoras e concessionárias de energia por sua alta capacidade, confiabilidade e gerenciabilidade."
   },
   {
@@ -392,7 +392,7 @@ const QUESTIONS = [
       "Medição de corrente e transmissão de dados de telemetria",
       "Compensação reativa e proteção de terra"
     ],
-    answer: 1,
+    answer: 2,
     explanation: "O OPGW é um cabo que combina o para-raios (cabo de guarda) tradicional com fibras ópticas em seu núcleo. Assim, a mesma infraestrutura que protege a linha contra descargas atmosféricas também serve como backbone de comunicação de alta capacidade."
   },
   {
@@ -406,7 +406,7 @@ const QUESTIONS = [
       "Um ponto de medição analógico de um transformador de potência",
       "Um servidor de banco de dados de eventos de subestação"
     ],
-    answer: 1,
+    answer: 3,
     explanation: "Na IEC 61850, Logical Node (LN) é a menor entidade funcional que pode ser distribuída entre dispositivos. Cada LN representa uma função específica (ex: PDIS = proteção de distância, XCBR = disjuntor) e define os dados e serviços que disponibiliza, permitindo interoperabilidade entre IEDs de diferentes fabricantes."
   },
   {
@@ -420,7 +420,7 @@ const QUESTIONS = [
       "MM é mais resistente a interferências eletromagnéticas que SM",
       "SM e MM diferem apenas no custo, não nas características técnicas"
     ],
-    answer: 1,
+    answer: 0,
     explanation: "Fibra monomodo (núcleo ~9 µm) permite apenas um modo de propagação, resultando em menor dispersão e possibilidade de enlaces de dezenas de quilômetros — ideal para interligação entre subestações. Fibra multimodo (núcleo ~50-62,5 µm) é usada dentro das subestações (links curtos) por seu menor custo de conectores e transceivers."
   },
   {

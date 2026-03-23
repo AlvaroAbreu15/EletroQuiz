@@ -228,11 +228,11 @@ function showResult() {
     emoji = "📚"; title = "Bom desempenho!";
     msg   = "Você passou no quiz! Ainda há pontos a reforçar — revise os temas das perguntas erradas.";
   } else if (pct >= 40) {
-    emoji = "🔧"; title = "Precisa melhorar!";
-    msg   = "Há bastante espaço para crescimento. Revise os conceitos fundamentais e tente novamente.";
+    emoji = "🔧"; title = "Você está evoluindo!";
+    msg   = "Bom começo! Cada tentativa te deixa mais perto do domínio do assunto. Continue assim!";
   } else {
-    emoji = "📖"; title = "Vamos estudar mais!";
-    msg   = "Não desanime! Revise o material e refaça o quiz. A prática leva à perfeição.";
+    emoji = "📖"; title = "Todo expert já foi iniciante!";
+    msg   = "Não se preocupe — o aprendizado é um processo. Revise o material com calma e tente novamente. Você consegue!";
   }
 
   document.getElementById("result-emoji").textContent = emoji;
@@ -267,8 +267,9 @@ document.getElementById("btn-next").addEventListener("click", nextQuestion);
 // Restart (same settings)
 document.getElementById("btn-restart").addEventListener("click", startQuiz);
 
-// Home button
+// Home button (result screen) + topbar home
 document.getElementById("btn-home").addEventListener("click", () => showScreen("home"));
+document.getElementById("topbar-home").addEventListener("click", () => { stopTimer(); showScreen("home"); });
 
 // Timer mode buttons
 document.querySelectorAll(".timer-btn").forEach(btn => {
