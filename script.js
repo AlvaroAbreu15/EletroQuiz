@@ -14,6 +14,7 @@ const CATEGORY_LABELS = {
 let state = {
   category:    "all",
   difficulty:  "all",
+  timerMode:   "timed",
   questions:   [],
   current:     0,
   score:       0,
@@ -59,6 +60,11 @@ const countEl  = document.getElementById("timer-count");
 const CIRCUMFERENCE = 2 * Math.PI * 15.9; // ≈ 100
 
 function startTimer() {
+  if (state.timerMode === "untimed") {
+    document.querySelector(".timer-wrap").style.visibility = "hidden";
+    return;
+  }
+  document.querySelector(".timer-wrap").style.visibility = "visible";
   state.timeLeft = TIMER_SECONDS;
   updateRing(TIMER_SECONDS);
   clearInterval(state.timerID);
@@ -263,3 +269,12 @@ document.getElementById("btn-restart").addEventListener("click", startQuiz);
 
 // Home button
 document.getElementById("btn-home").addEventListener("click", () => showScreen("home"));
+
+// Timer mode buttons
+document.querySelectorAll(".timer-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".timer-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.timerMode = btn.dataset.timer;
+  });
+});
